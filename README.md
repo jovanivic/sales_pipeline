@@ -4,7 +4,9 @@ A small, tested ETL pipeline that cleans a messy sales CSV, rejects bad rows ins
 
 ## The problem
 
-Raw sales exports are messy. This sample file has duplicate `order_id`s, a missing price, and prices stored as text with a `$` sign (`"$1,234.50"`). The pipeline turns that into clean, validated, queryable data.
+Raw sales exports are messy. `sales.csv` is a 14-row practice dataset with realistic problems: duplicate `order_id`s, a blank price, a blank customer and product, three different date formats, and prices stored as text with `$` and thousands separators (`"$1,299.50"`). The pipeline turns that into clean, validated, queryable data.
+
+Scope note: in this version `etl.py` cleans prices, removes duplicates and validates. Date normalization (`parseit`) is written and unit-tested but not yet wired into the main run.
 
 ## What it does
 
@@ -54,7 +56,7 @@ Outputs: `cleaned_sales.csv`, `rejected_sales.csv`, `summary.csv`, `pipeline.db`
 | `etl.py` | cleaning functions, SQLite load, summary, logging |
 | `checks.py` | schema and data-quality checks |
 | `test_elt.py`, `test_checks.py` | pytest tests |
-| `sales.csv` | small sample input |
+| `sales.csv` | small messy practice input (14 rows) |
 
 ## Tech
 
