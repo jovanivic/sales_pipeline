@@ -24,3 +24,12 @@ def check_dupe():
 def test_text():
     assert clean_up("abc") is None
     assert clean_up("12.5%") is None
+
+import pandas as pd
+from etl import build_summary
+
+
+def test_build_summary_uses_quantity():
+    df = pd.DataFrame({"quantity": [2, 1], "new_price": [19.99, 45.0]})
+    summary = build_summary(df)
+    assert round(summary["total_revenue"][0], 2) == 84.98

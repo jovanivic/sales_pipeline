@@ -58,8 +58,8 @@ def load_to_sqlite(df, db_path):
 def build_summary(df):
     return pd.DataFrame({
         "orders": [len(df)],
-        "total_revenue": [df["new_price"].sum()],
-        "avg_order_value": [df["new_price"].mean()],
+        "total_revenue": [(df["quantity"] * df["new_price"]).sum()],
+        "avg_order_value": [(df["quantity"] * df["new_price"]).mean()],
     })
 
 if __name__ == "__main__":
