@@ -1,0 +1,10 @@
+__pycache__/
+*.db
+*.log
+.DS_Store
+.venv/
+.pytest_cache/
+cleaned_sales.csv
+rejected_sales.csv
+summary.csv
+.env
